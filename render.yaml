@@ -5,8 +5,9 @@ services:
     env: node
     plan: free
     region: oregon
-    buildCommand: cd backend && npm install
-    startCommand: cd backend && node server.js
+    # CORRECTED: Removed 'cd backend &&' because your code is at the root
+    buildCommand: npm install
+    startCommand: node server.js
     envVars:
       - key: NODE_VERSION
         value: 18.0.0
@@ -17,7 +18,7 @@ services:
           name: fsd-47-db
           property: connectionString
       - key: JWT_SECRET
-        generateValue: true # Generates a secure random string for JWT
+        generateValue: true
 
 databases:
   # Database Requirement
