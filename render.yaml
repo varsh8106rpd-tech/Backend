@@ -1,0 +1,28 @@
+services:
+  # Backend Service Configuration
+  - type: web
+    name: fsd-47-backend
+    env: node
+    plan: free
+    region: oregon
+    buildCommand: cd backend && npm install
+    startCommand: cd backend && node server.js
+    envVars:
+      - key: NODE_VERSION
+        value: 18.0.0
+      - key: PORT
+        value: 5000
+      - key: MONGO_URI
+        fromDatabase:
+          name: fsd-47-db
+          property: connectionString
+      - key: JWT_SECRET
+        [cite_start]generateValue: true # Generates a secure random string for JWT [cite: 16]
+
+databases:
+  # Database Requirement 
+  - name: fsd-47-db
+    plan: free
+    region: oregon
+    databaseName: conflict_system
+    user: admin
