@@ -17,10 +17,10 @@ services:
           name: fsd-47-db
           property: connectionString
       - key: JWT_SECRET
-        [cite_start]generateValue: true # Generates a secure random string for JWT [cite: 16]
+        generateValue: true # Generates a secure random string for JWT
 
 databases:
-  # Database Requirement 
+  # Database Requirement
   - name: fsd-47-db
     plan: free
     region: oregon
